@@ -4,10 +4,6 @@
 
 > [通用配置模板](project.example.json) · [示例 Profile 占位模板](profiles/example/profile.json)
 
-旧版 `ResourceManager` 字段解析由 `n2r4a export` 自动启用。统一使用 `init`、`export --all`、`port`、`audit`、`lint`。`audit --strict` 在有警告时也会返回失败。检查 `coverage` 和 `clean` 后再评估实际功能。
-
-独立测试副本可运行 `python tests/regression.py <配置路径>`。默认每个项目只跑首项，完整回归显式增加 `--full`。测试会写存档。
-
 **N2R4A**（*Naninovel to Renpy for Agent Toolkit*）是一套面向 **AI Agent 自主协作** 设计的通用 **Unity / Naninovel → Ren'Py** 视觉小说移植工具链。
 
 它将经过实战验证的「事件驱动 Ren'Py 兼容引擎 + 全量 Unity 资产与脚本提取管线 + 全局控制流转译器 + 静态审计与自动化 SDK 路线/存档回滚测试 + 双运行时（IL2CPP / Mono）BepInEx 视觉 QA 闭环」从具体游戏彻底剥离，提供统一的 `n2r4a` CLI、结构化 JSON 报告与 Agent 自主工作流规范（[AGENT.zh-CN.md](AGENT.zh-CN.md)）。
