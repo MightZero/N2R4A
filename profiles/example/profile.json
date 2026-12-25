@@ -1,0 +1,37 @@
+{
+  "export": {
+    "entry_script": "Chapter1",
+    "skip_scripts": ["TitleScript"],
+    "return_scripts": [],
+    "variables": {},
+    "aliases": {},
+    "persistent_flags": [],
+    "flow_overrides": {}
+  },
+  "actor_rules": {
+    "base_bg_targets": ["MainBackground"],
+    "overlay_actors": [],
+    "default_actor_x": {},
+    "default_char_y": 1080,
+    "default_char_scale": 1.0,
+    "fallback_char_zoom": 1.0,
+    "wide_bg_half_width": 960.0,
+    "always_on_layers": [],
+    "bg_map": {
+      "black": "bg black",
+      "white": "bg white"
+    },
+    "qualified_bg_map": {},
+    "actor_default": {},
+    "cg_appearance_bg": {},
+    "char_overlay_map": {},
+    "video_bg_map": {},
+    "bgm_map": {},
+    "sfx_aliases": {},
+    "extra_hide_tags": [],
+    "layer_tie_order": []
+  },
+  "adapters": [
+    "adapter/example.rpy"
+  ]
+}

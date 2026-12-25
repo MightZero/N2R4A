@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.rpyc
+build/
+dist/
+bin/
+obj/
+.venv/
+.pytest_cache/
+.verify*/
+.verify*.json
+qa_out/
+project.json
+out/

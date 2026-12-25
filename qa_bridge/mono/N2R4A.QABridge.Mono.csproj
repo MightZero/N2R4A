@@ -1,0 +1,63 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>N2R4A.QABridge.Mono</AssemblyName>
+    <RootNamespace>N2R4A.QABridge</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <OutputPath>bin\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <!-- Pass -p:UnityQaDir=<path-to-YourGame_QA> -p:UnityDataDir=<path-to-YourGame_QA>\Game_Data -->
+    <UnityQaDir Condition="'$(UnityQaDir)' == ''">$(MSBuildThisFileDirectory)..\..\unity_qa_dir</UnityQaDir>
+    <UnityDataDir Condition="'$(UnityDataDir)' == ''">$(UnityQaDir)\Game_Data</UnityDataDir>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="Exists('$(UnityQaDir)\BepInEx\core\BepInEx.Unity.Mono.dll')">
+    <DefineConstants>$(DefineConstants);BEPINEX6</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\shared\FrameCapture.cs" Link="Shared\FrameCapture.cs" />
+    <Compile Include="..\shared\MiniJson.cs" Link="Shared\MiniJson.cs" />
+    <Compile Include="..\shared\HttpServer.cs" Link="Shared\HttpServer.cs" />
+    <Compile Include="..\shared\NaninovelBridge.cs" Link="Shared\NaninovelBridge.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Works with BepInEx 5 (BepInEx.dll) or BepInEx 6 Mono (BepInEx.Core + BepInEx.Unity.Mono) -->
+    <Reference Include="BepInEx" Condition="Exists('$(UnityQaDir)\BepInEx\core\BepInEx.dll')">
+      <HintPath>$(UnityQaDir)\BepInEx\core\BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BepInEx.Core" Condition="Exists('$(UnityQaDir)\BepInEx\core\BepInEx.Core.dll')">
+      <HintPath>$(UnityQaDir)\BepInEx\core\BepInEx.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BepInEx.Unity.Mono" Condition="Exists('$(UnityQaDir)\BepInEx\core\BepInEx.Unity.Mono.dll')">
+      <HintPath>$(UnityQaDir)\BepInEx\core\BepInEx.Unity.Mono.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="netstandard" Condition="Exists('$(UnityDataDir)\Managed\netstandard.dll')">
+      <HintPath>$(UnityDataDir)\Managed\netstandard.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- Standard Unity Managed assemblies -->
+    <Reference Include="UnityEngine">
+      <HintPath>$(UnityDataDir)\Managed\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(UnityDataDir)\Managed\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.ScreenCaptureModule">
+      <HintPath>$(UnityDataDir)\Managed\UnityEngine.ScreenCaptureModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.ImageConversionModule">
+      <HintPath>$(UnityDataDir)\Managed\UnityEngine.ImageConversionModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

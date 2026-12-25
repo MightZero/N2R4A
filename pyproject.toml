@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "n2r4a"
+version = "0.1.0"
+description = "Naninovel to Renpy for Agent Toolkit — Agent-first porting, auditing, and visual QA toolchain"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "Pillow>=11.3.0",
+]
+
+[project.optional-dependencies]
+unity = [
+    "UnityPy>=1.25.4,<2",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+n2r4a = "n2r4a.cli:main"
+
+[tool.setuptools]
+packages = ["n2r4a", "n2r4a.transpiler", "n2r4a.audit", "n2r4a.probe", "n2r4a.exporters", "n2r4a.qa", "n2r4a.runtime"]
+
+[tool.setuptools.package-dir]
+"n2r4a.runtime" = "runtime"
+
+[tool.setuptools.package-data]
+"n2r4a.runtime" = ["game/*.rpy", "game/*/*.rpy", "game/data/*.json"]

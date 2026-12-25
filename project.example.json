@@ -1,0 +1,40 @@
+{
+  "project_name": "ExampleGame",
+  "unity_game_dir": "./original_game",
+  "unity_qa_dir": "./original_game_qa",
+  "renpy_project_dir": "./out/example_game",
+  "renpy_sdk_dir": "./tools/renpy-sdk",
+  "runtime_backend": "auto",
+  "design_resolution": [
+    1920,
+    1080
+  ],
+  "qa_bridge": {
+    "host": "127.0.0.1",
+    "port": 19876,
+    "title_ui_patterns": [
+      "TitleUI",
+      "TitleBG",
+      "TitleScreen",
+      "TitleMenu",
+      "CustomTitle"
+    ]
+  },
+  "export": {
+    "image_format": "avif",
+    "image_quality": 70,
+    "audio_format": "ogg",
+    "audio_quality": 5,
+    "skip_scripts": [],
+    "entry_script": null,
+    "return_scripts": [],
+    "variables": {}
+  },
+  "actor_rules": {
+    "base_bg_targets": [
+      "MainBackground"
+    ],
+    "overlay_actors": [],
+    "layer_tie_order": []
+  }
+}
